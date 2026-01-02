@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book with Advanced Search and Filtering</title>
+    <!-- css file Attachment -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <!-- bootstrap file Attchment -->
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+    <!-- bootstrap Icon file attachment -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- font file attachment -->
+    <link rel="stylesheet" href="./assets/css/fonts.css">
+
+</head>
+
+<div aria-label="breadcrumb" class="w-100 mt-5">
+    <ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item "><a href="./index.html" style=" text-decoration: none;">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page"><a href="#" style=" text-decoration: none;">Add
+                Product</a></li>
+    </ol>
+</div>
+
+<section class="px">
+    <div class="container">
+        <div class="title text-center">
+            <h1 class="pb-4">Add Product</h1>
+        </div>
+        <form class="row g-3">
+            <div class="col-3 pb-4">
+                <label class="recipeid">Recipe Id : </label>
+                <input type="number" id="recipeid">
+            </div>
+            <div class="col-8 ">
+                <label class="recipename">Recipe Name : </label>
+                <input type="text" class="w-50" id="recipeName">
+            </div>
+            <div class="col-4">
+                <label class="recipeingredients"> Recipe ingredients : </label>
+                <input type="text" id="recipeIngredients">
+            </div>
+            <div class="col-4">
+                <label class="recipeinstruction"> Recipe Instruction : </label>
+                <input type="text" id="recipeInstruction">
+            </div>
+            <div class="col-4 pb-4 ">
+                <label class="recipeCuisinetype">Recipe Cuisinetype : </label>
+                <input type="text" id="recipeCuisinetype">
+            </div>
+            <div class="col-12 pb-4">
+                <label class="recipeImg">Image Url : </label>
+                <input type="text" id="recipeImg" class="w-50">
+            </div>
+            <div class="col-12">
+                <a href="#">
+                    <button class="AddProductBtn" id="AddRecipeBtn">Add Recipes</button>
+                </a>
+                <a href="./index.html" class="btn-ContinueShopping" id="ContinueShopping" style="text-decoration: none;"> Continue Shopping</a>
+            </div>
+    </div>
+    </form>
+</section>
+
+<body>
+    <script src="./assets/js/script.js"></script>
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

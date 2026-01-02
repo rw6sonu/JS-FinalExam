@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book with Advanced Search and Filtering</title>
+    <!-- css file Attachment -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <!-- bootstrap file Attchment -->
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+    <!-- bootstrap Icon file attachment -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- font file attachment -->
+    <link rel="stylesheet" href="./assets/css/fonts.css">
+
+</head>
+
+<div aria-label="breadcrumb" class="w-100 mt-5">
+    <ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item "><a href="./index.html" style=" text-decoration: none;">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page"><a href="#" style=" text-decoration: none;">View Recipes</a></li>
+    </ol>
+</div>
+
+    <main>+
+        <div class="container">
+            <h2 class="text-center mt-5 mb-5">View All Recipes</h2>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Ingredients</th>
+                        <th>Stock</th>
+                        <th>Cuisinetype</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody"></tbody>
+            </table>
+            <div class="modal fade" id="editModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content p-3">
+          <h5>Edit Product</h5>
+          <input type="hidden" id="editId">
+          <div class="mb-2">
+            <label>Name:</label>
+            <input type="text" id="editName" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label>Ingredients:</label>
+            <input type="number" id="editIngredients" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label>Stock:</label>
+            <input type="number" id="editStock" class="form-control">
+          </div>
+          <div class="mb-2">
+            <label>Cuisinetype:</label>
+            <input type="text" id="editCuisinetype" class="form-control">
+          </div>
+          <button class="btn btn-success" onclick="saveEdit()">Save</button>
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+        </div>
+        
+    </main>
+<body>
+    
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+
+let product = [];
+
+const defaultRecipes = [
+    { id: "101", name: "Pasta", ingredients: "pasta,Flour,Water,Salt", instructions: "Cooking pasta requires bringing a large pot of heavily salted water (about 1–2 tablespoons of salt per 4-6 quarts of water) to a rolling boil. For dried pasta, cook for the time indicated on the package or until al dente (firm to the bite), typically 8–12 minutes. Fresh pasta cooks much faster, usually in just 1–3 minutes. ", cuisinetype: "Italian", qty: 1, stock: 5, img: "C:/Javascript/Js-final-Exam/assets/images/pasta img.jpg" },
+    { id: "102", name: "Burger", ingredients: "Patty,Bun,Tomato,onion", instructions: "Creating the perfect burger involves selecting the right meat, forming patties without overworking the beef, and cooking them to the correct temperature. ", cuisinetype: "American", qty: 1, stock: 5, img: "C:/Javascript/Js-final-Exam/assets/images/burger img.jpg" },
+    { id: "103", name: "Pizza", ingredients: "All-purpose flour,Warm water,Salt,Herbs and spices", instructions: "Cold dough is less pliable and tends to resist stretching, while warm dough is easier to handle. Before using Prepa Pizza's premade dough, allow it to sit at room temperature for at least 30 minutes ", cuisinetype: "New York Pizza", qty: 1, stock: 5, img: "C:/Javascript/Js-final-Exam/assets/images/pizza img.jpg" },
+    { id: "104", name: "Sandwich", ingredients: "Bread,Cheese,Vegetable toppings like lettuce, tomatoes or pickles,Sandwich meat", instructions: "It is a street style sandwich loaded with vegetables and cheese that you can have when want to end a big hunger. ",cuisinetype: "Cuban sandwich" ,qty: 1, stock: 5, img: "C:/Javascript/Js-final-Exam/assets/images/sandwich img.jpg" },
+
+];
+
+
+if (!localStorage.getItem("product")) {
+    localStorage.setItem("product", JSON.stringify(defaultRecipes));
+}
+
+// Render products in table
+function renderProducts() {
+  Product = JSON.parse(localStorage.getItem("product")) || [];
+  const tableBody = document.getElementById("productTableBody");
+  tableBody.innerHTML = "";
+
+  Product.forEach((prod, index) => {
+    tableBody.innerHTML += `
+      <tr>
+        <td>${prod.id}</td>
+        <td><img src="${prod.img}" width="60"></td>
+        <td>${prod.name}</td>
+        <td>${prod.ingredients}</td>
+        <td>${prod.stock}</td>
+        <td>${prod.cuisinetype}</td>
+        <td>
+          <button class="btn btn-sm btn-primary" onclick="editProduct(${index})">Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteProduct('${prod.id}')">Delete</button>
+        </td>
+      </tr>`;
+  });
+}
+
+
+function editProduct(index) {
+  let products = JSON.parse(localStorage.getItem("product")) || [];
+
+  let newName = prompt("Edit Recipe Name:", products[index].name);
+
+  if (newName === null || newName.trim() === "") return;
+
+  products[index].name = newName;
+
+  localStorage.setItem("product", JSON.stringify(products));
+  renderProducts();
+}
+
+
+function deleteProduct(id) {
+  if (!confirm("Delete this recipe?"))return; {
+   let products = JSON.parse(localStorage.getItem("product")) || [];
+    products = products.filter(p => p.id !== (id));
+    localStorage.setItem("product", JSON.stringify(products));
+    renderProducts();
+  }
+}
+
+
+window.onload = renderProducts;
+</script>
+</body>
+
+</html>

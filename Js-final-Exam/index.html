@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book with Advanced Search and Filtering</title>
+    <!-- css file Attachment -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <!-- bootstrap file Attchment -->
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+    <!-- bootstrap Icon file attachment -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- font file attachment -->
+    <link rel="stylesheet" href="./assets/css/fonts.css">
+
+</head>
+
+<section class="py">
+    <div class="container">
+        <div class="row g-4">
+            <div class="heading">
+                <p class="text-center mt-5">featured Recipes</p>
+                <h1 class="text-center">Our Featured Recipes</h1>
+            </div>
+            <div id="productContainer" class="row g-4 d-flex justify-content-center"></div>
+        </div>
+    </div>
+    <div class="Product-btn">
+        <a href="./addrecipes.html">
+            <button class="add-product" id="AddRecipeBtn">Add recipes</button>
+        </a>
+        <a href="./viewrecipe.html">
+            <button class="show-product">View recipes</button>
+        </a>
+    </div>
+</section>
+
+ <div class="container filter-box">
+    <h2>Filter By Cuisine</h2>
+
+    <div class="filter-btn">
+      <button onclick="renderRecipes('all')">All</button>
+      <button onclick="renderRecipes('Italian')">Italian</button>
+      <button onclick="renderRecipes('American')">American</button>
+      <button onclick="renderRecipes('New York Pizza')">Pizza</button>
+      <button onclick="renderRecipes('Cuban sandwich')">Sandwich</button>
+    </div>
+  </div>
+
+  
+  <div class="container grid">
+    <div class="row justify-content-center g-0 mt-5" id="filterItems"></div>
+  </div>
+
+<body>
+    <script src="./assets/js/script.js"></script>
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
